@@ -1,0 +1,360 @@
+/* ===== 主题变量 ===== */
+:root {
+  --bg: #ffffff;
+  --sidebar-bg: #f7f8fa;
+  --text: #1f2329;
+  --text-2: #8a8f99;
+  --border: #e5e7eb;
+  --primary: #4c6fff;
+  --primary-hover: #3a5ae0;
+  --user-bubble: #eef2ff;
+  --active: #e8eeff;
+  --hover: #edeff3;
+  --code-bg: #1e1e2e;
+  --code-text: #e8eaed;
+}
+
+/* 深色：左右底色已调换（侧栏比主区略亮） */
+html[data-theme="dark"] {
+  --bg: #141517;         /* 主对话区（深） */
+  --sidebar-bg: #1a1b1e; /* 左侧会话区（略亮） */
+  --text: #e8eaed;
+  --text-2: #9aa0aa;
+  --border: #2a2c30;
+  --primary: #6b8aff;
+  --primary-hover: #7f9bff;
+  --user-bubble: #252a3a;
+  --active: #1f2433;
+  --hover: #202226;
+  --code-bg: #111218;
+  --code-text: #e8eaed;
+}
+
+/* ===== 基础 ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s, color .2s;
+}
+
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ===== 左侧栏 ===== */
+.sidebar {
+  width: 264px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.brand-icon { color: var(--primary); font-size: 20px; }
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  margin-bottom: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.new-chat-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--active);
+}
+
+.history {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 -6px;
+  padding: 0 6px;
+}
+.history-group-title {
+  padding: 10px 8px 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.history-item:hover { background: var(--hover); }
+.history-item.active { background: var(--active); }
+.hi-icon { flex: none; font-size: 13px; opacity: .7; }
+.hi-title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.hi-del {
+  flex: none;
+  padding: 4px;
+  font-size: 12px;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+}
+.history-item:hover .hi-del { opacity: 1; }
+.hi-del:hover { color: #e5484d; background: rgba(229, 72, 77, .1); }
+
+/* ===== 右侧主区 ===== */
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+.chat-title {
+  max-width: 60%;
+  padding: 4px 8px;
+  font-size: 15px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--hover); }
+
+/* ===== 聊天主体（消息 + 输入框） ===== */
+.chat-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 消息区 ===== */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 空状态：让欢迎语 + 输入框整体垂直居中并紧贴 */
+.chat-body.is-empty { justify-content: center; }
+
+.chat-body.is-empty .messages {
+  flex: none;
+  overflow: visible;
+  padding: 0 24px;
+}
+
+.chat-body.is-empty .composer {
+  padding: 20px 24px 40px;
+}
+
+/* 欢迎语 */
+.empty { text-align: center; }
+.empty-logo {
+  font-size: 56px;
+  line-height: 1;
+  color: var(--primary);
+}
+.empty-title {
+  margin-top: 16px;
+  font-size: 28px;
+  font-weight: 600;
+}
+.empty-sub {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+/* 单条消息 */
+.msg {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto 20px;
+  display: flex;
+  gap: 12px;
+}
+.msg.user { justify-content: flex-end; }
+.msg.user .bubble {
+  max-width: 70%;
+  padding: 10px 16px;
+  background: var(--user-bubble);
+  border-radius: 16px 16px 4px 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg.ai .avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--primary);
+  background: var(--active);
+  border-radius: 50%;
+}
+.msg.ai .content { flex: 1; min-width: 0; padding-top: 3px; }
+
+/* AI 内容排版 */
+.md { word-break: break-word; }
+.md code {
+  padding: 2px 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 90%;
+  background: var(--hover);
+  border-radius: 4px;
+}
+.md pre {
+  margin: 10px 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border-radius: 10px;
+}
+.md pre code {
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--code-text);
+  background: transparent;
+}
+
+/* 复制按钮 */
+.copy-btn {
+  margin-top: 6px;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.msg.ai:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--hover); color: var(--text); }
+
+/* 思考中动画 */
+.dots { display: inline-flex; gap: 4px; padding: 6px 0; }
+.dots i {
+  width: 6px;
+  height: 6px;
+  background: var(--text-2);
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+}
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink {
+  0%, 80%, 100% { opacity: .25; }
+  40% { opacity: 1; }
+}
+
+/* ===== 输入区 ===== */
+.composer { flex: none; padding: 12px 24px 20px; }
+.composer-inner {
+  max-width: 768px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+#input {
+  flex: 1;
+  max-height: 160px;
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  outline: none;
+  resize: none;
+  transition: border-color .15s;
+}
+#input:focus { border-color: var(--primary); }
+#input::placeholder { color: var(--text-2); }
+
+.send-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .15s;
+}
+.send-btn:hover:not(:disabled) { background: var(--primary-hover); }
+.send-btn:disabled {
+  color: var(--text-2);
+  background: var(--border);
+  cursor: not-allowed;
+}
+
+/* ===== 滚动条 ===== */
+.messages::-webkit-scrollbar,
+.history::-webkit-scrollbar { width: 8px; }
+.messages::-webkit-scrollbar-thumb,
+.history::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}

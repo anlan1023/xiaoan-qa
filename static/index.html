@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小安</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 左侧栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-name">小安</span>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn">＋ 新建对话</button>
+      <nav class="history" id="history"></nav>
+    </aside>
+
+    <!-- 右侧主区 -->
+    <main class="main">
+      <header class="topbar">
+        <div class="chat-title" id="chatTitle">新对话</div>
+        <button class="icon-btn" id="themeBtn" title="切换主题">☀️</button>
+      </header>
+
+      <div class="chat-body" id="chatBody">
+        <div class="messages" id="messages"></div>
+
+        <footer class="composer">
+          <div class="composer-inner">
+            <textarea id="input" rows="1" placeholder="给小安发送消息…"></textarea>
+            <button class="send-btn" id="sendBtn" disabled title="发送">➤</button>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
