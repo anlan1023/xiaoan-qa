@@ -1,0 +1,44 @@
+name: FastAPI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    env:
+      # 仅用于让 OpenAI 客户端初始化通过，不会发起真实请求
+      DEEPSEEK_API_KEY: sk-ci-placeholder-not-a-real-key
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 语法检查
+        run: python -m compileall -q main.py
+
+      - name: 启动导入检查
+        run: |
+          python -c "
+          import main
+          paths = [r.path for r in main.app.routes if hasattr(r, 'path')]
+          expected = ['/api/sessions', '/api/sessions/{session_id}', '/api/sessions/{session_id}/messages']
+          missing = [p for p in expected if p not in paths]
+          if missing:
+              raise SystemExit(f'缺少预期路由: {missing}')
+          print('导入成功，路由数量:', len(paths))
+          "
